@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+  <title>내 결제</title>
+</head>
+<body>
+<main>
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+    <div>
+      <h2 class="h4 mb-1 fw-semibold">내 결제</h2>
+      <div class="text-muted small">예약은 결제 1건이 반드시 필요합니다.</div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" th:href="@{/me/reservations}">
+        <i class="bi bi-calendar-check"></i> 내 예약
+      </a>
+      <a class="btn btn-primary btn-sm" th:href="@{/me/reservations/new}">
+        <i class="bi bi-plus-circle"></i> 예약 만들기
+      </a>
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-body p-4">
+      <h3 class="h6 fw-semibold mb-3">
+        <i class="bi bi-plus-lg"></i> 결제 생성(모의)
+      </h3>
+
+      <form method="post" th:action="@{/me/payments/new}" class="row g-2 align-items-end">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <div class="col-md-4">
+          <label class="form-label">간편결제</label>
+          <select class="form-select" name="provider">
+            <option value="KAKAO_PAY" selected>KakaoPay(모의)</option>
+            <option value="NAVER_PAY">NaverPay(모의)</option>
+            <option value="TOSS_PAY">TossPay(모의)</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">금액</label>
+          <input class="form-control" type="number" name="amount" value="12000" min="0" required>
+        </div>
+        <div class="col-md-4 d-grid">
+          <button class="btn btn-primary" type="submit">
+            <i class="bi bi-credit-card"></i> 결제 생성
+          </button>
+        </div>
+      </form>
+
+      <div class="text-muted small mt-3">
+        * 이 프로젝트는 실습용 Mock 게이트웨이를 사용합니다(항상 승인 성공).
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle mb-0">
+          <thead class="table-light">
+          <tr>
+            <th class="text-nowrap">ID</th>
+            <th class="text-nowrap">수단</th>
+            <th class="text-nowrap">거래ID</th>
+            <th class="text-nowrap">금액</th>
+            <th class="text-nowrap">상태</th>
+            <th class="text-nowrap">생성</th>
+            <th class="text-nowrap text-end">액션</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:if="${#lists.isEmpty(list)}">
+            <td colspan="7" class="text-center py-4 text-muted">결제가 없습니다.</td>
+          </tr>
+
+          <tr th:each="p : ${list}">
+            <td class="mono" th:text="${p.id}">1</td>
+            <td th:text="${p.provider}">KAKAO_PAY</td>
+            <td class="mono" th:text="${p.transactionId}">tx</td>
+            <td th:text="${p.amount}">12000</td>
+            <td>
+              <span class="badge text-bg-success" th:if="${p.status.name() == 'PAID'}">PAID</span>
+              <span class="badge text-bg-warning" th:if="${p.status.name() == 'READY'}">READY</span>
+              <span class="badge text-bg-secondary" th:if="${p.status.name() == 'REFUNDED'}">REFUNDED</span>
+            </td>
+            <td class="text-nowrap" th:text="${#temporals.format(p.createdAt,'yyyy-MM-dd HH:mm')}">time</td>
+            <td class="text-end">
+              <span class="text-muted small" th:if="${usedPaymentIds.contains(p.id)}">
+                <i class="bi bi-lock-fill"></i> 예약에 사용됨
+              </span>
+
+              <a class="btn btn-outline-primary btn-sm"
+                 th:if="${!usedPaymentIds.contains(p.id)}"
+                 th:href="@{/me/reservations/new(paymentId=${p.id})}">
+                <i class="bi bi-calendar-plus"></i> 이 결제로 예약
+              </a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

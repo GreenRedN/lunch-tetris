@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+  <title>오류</title>
+</head>
+<body>
+<main>
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="h5 fw-semibold mb-3">
+            <i class="bi bi-exclamation-triangle-fill text-danger"></i> 처리 중 오류가 발생했어요
+          </h2>
+
+          <div class="alert alert-danger mb-3">
+            <div class="fw-semibold">메시지</div>
+            <div th:text="${message}">error message</div>
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap">
+            <a class="btn btn-primary" th:href="@{/}">
+              <i class="bi bi-house-door"></i> 홈으로
+            </a>
+            <a class="btn btn-outline-secondary" href="javascript:history.back()">
+              <i class="bi bi-arrow-left"></i> 이전 페이지
+            </a>
+          </div>
+
+          <div class="text-muted small mt-3">
+            * 개발 중이라면 콘솔 로그(스택트레이스)와 함께 확인하면 원인을 빠르게 찾을 수 있습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

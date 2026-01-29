@@ -1,0 +1,26 @@
+/* Light touch theme */
+:root {
+  --app-card-radius: 16px;
+}
+
+.app-bg {
+  background: radial-gradient(1200px 500px at 10% 0%, rgba(13,110,253,.10), transparent 60%),
+              radial-gradient(1000px 500px at 90% 10%, rgba(32,201,151,.10), transparent 60%),
+              #f8f9fa;
+}
+
+.card {
+  border-radius: var(--app-card-radius);
+}
+
+.table {
+  background: #fff;
+}
+
+.badge-status {
+  letter-spacing: .2px;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}

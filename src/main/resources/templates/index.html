@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+  <title>Lunch‑Tetris</title>
+</head>
+<body>
+<main>
+  <div class="row g-4 align-items-stretch">
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h3 mb-2 fw-semibold">Lunch‑Tetris</h1>
+          <p class="text-muted mb-3">
+            점심 시간을 “슬롯”으로 쪼개서, 운영시간/브레이크/기존 예약 충돌을 피하며
+            가능한 시작 시간을 추천하는 예약 시스템 데모입니다.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary"
+               th:if="${#authorization.expression('hasAnyRole(''USER'',''ADMIN'')')}"
+               th:href="@{/me/reservations}">
+              <i class="bi bi-calendar-check"></i> 내 예약
+            </a>
+            <a class="btn btn-outline-primary"
+               th:if="${#authorization.expression('hasAnyRole(''USER'',''ADMIN'')')}"
+               th:href="@{/me/reservations/new}">
+              <i class="bi bi-plus-circle"></i> 예약 만들기
+            </a>
+            <a class="btn btn-outline-secondary"
+               th:if="${#authorization.expression('hasAnyRole(''USER'',''ADMIN'')')}"
+               th:href="@{/me/payments}">
+              <i class="bi bi-credit-card"></i> 결제 관리
+            </a>
+
+            <a class="btn btn-primary"
+               th:if="${#authorization.expression('isAnonymous()')}"
+               th:href="@{/login}">
+              <i class="bi bi-box-arrow-in-right"></i> 로그인
+            </a>
+            <a class="btn btn-outline-primary"
+               th:if="${#authorization.expression('isAnonymous()')}"
+               th:href="@{/register}">
+              <i class="bi bi-person-plus"></i> 회원가입
+            </a>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="small text-muted">
+            <div th:if="${#authorization.expression('isAuthenticated()')}">
+              현재 로그인: <b th:text="${#authentication.name}">user</b>
+              <span class="ms-2">권한: <span class="mono" th:text="${#authentication.authorities}">roles</span></span>
+            </div>
+            <div th:if="${#authorization.expression('isAnonymous()')}">
+              현재 상태: 비로그인
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card shadow-sm h-100">
+        <div class="card-body p-4">
+          <h2 class="h5 fw-semibold mb-3">빠른 사용 흐름</h2>
+          <ol class="mb-0">
+            <li>결제 생성</li>
+            <li>매장/날짜/인원/조건 선택</li>
+            <li>AI(또는 규칙)로 소요시간 예측</li>
+            <li>가능한 시작 슬롯 중 선택 → 예약 확정</li>
+          </ol>
+
+          <div class="mt-4 p-3 rounded-4 bg-light border">
+            <div class="fw-semibold mb-1">
+              <i class="bi bi-lightning-charge"></i> Tip
+            </div>
+            <div class="small text-muted">
+              예약 “취소”를 하면 상태가 CANCELED로 바뀌고, 연결된 결제는 REFUNDED로 전환됩니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

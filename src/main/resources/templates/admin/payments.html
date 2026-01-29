@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragments/layout :: layout(~{::title}, ~{::main})}">
+<head>
+  <title>관리자 · 전체 결제</title>
+</head>
+<body>
+<main>
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+    <div>
+      <h2 class="h4 mb-1 fw-semibold">관리자 · 전체 결제</h2>
+      <div class="text-muted small">ADMIN 전용</div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-secondary btn-sm" th:href="@{/admin/reservations}">
+        <i class="bi bi-calendar-check"></i> 전체 예약
+      </a>
+      <a class="btn btn-outline-secondary btn-sm" th:href="@{/admin/stores}">
+        <i class="bi bi-shop"></i> 매장/운영시간
+      </a>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover table-striped align-middle mb-0">
+          <thead class="table-light">
+          <tr>
+            <th class="text-nowrap">결제ID</th>
+            <th class="text-nowrap">사용자</th>
+            <th class="text-nowrap">수단</th>
+            <th class="text-nowrap">거래ID</th>
+            <th class="text-nowrap">금액</th>
+            <th class="text-nowrap">상태</th>
+            <th class="text-nowrap">생성</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr th:if="${#lists.isEmpty(list)}">
+            <td colspan="7" class="text-center py-4 text-muted">결제가 없습니다.</td>
+          </tr>
+
+          <tr th:each="p : ${list}">
+            <td class="mono" th:text="${p.id}">1</td>
+            <td th:text="${p.user.username}">user</td>
+            <td th:text="${p.provider}">KAKAO_PAY</td>
+            <td class="mono" th:text="${p.transactionId}">tx</td>
+            <td th:text="${p.amount}">12000</td>
+            <td>
+              <span class="badge text-bg-success" th:if="${p.status.name() == 'PAID'}">PAID</span>
+              <span class="badge text-bg-warning" th:if="${p.status.name() == 'READY'}">READY</span>
+              <span class="badge text-bg-secondary" th:if="${p.status.name() == 'REFUNDED'}">REFUNDED</span>
+            </td>
+            <td class="text-nowrap" th:text="${#temporals.format(p.createdAt,'yyyy-MM-dd HH:mm')}">time</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>
